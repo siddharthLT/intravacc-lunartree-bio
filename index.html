@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIO Prep for Intravacc — Lunartree</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1628;--blue:#0f4c81;--blue-mid:#1a6bb5;--blue-light:#dbeafe;--blue-pale:#f0f7ff;
+  --green:#059669;--green-bg:#ecfdf5;--amber:#b45309;--amber-bg:#fffbeb;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --gray-900:#0f172a;--gray-700:#334155;--gray-500:#64748b;--gray-400:#94a3b8;
+  --gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;
+  --radius:14px;--radius-sm:8px;
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+body{font-family:'Inter',-apple-system,sans-serif;background:#eef2f7;color:var(--gray-900);font-size:14px;line-height:1.5}
+.banner{background:linear-gradient(135deg,#071120 0%,var(--navy) 40%,#0d3d6b 100%);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.banner-left{display:flex;align-items:center;gap:14px}
+.banner-logo{width:38px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.banner-title{font-size:14px;font-weight:600;color:white;line-height:1.3}
+.banner-sub{font-size:12px;color:rgba(255,255,255,0.55);margin-top:1px}
+.btn-biolens{display:inline-flex;align-items:center;gap:7px;background:white;color:var(--blue);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:all 0.15s;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);flex-shrink:0}
+.btn-biolens:hover{background:var(--blue-light);transform:translateY(-1px)}
+.btn-biolens svg{width:14px;height:14px;flex-shrink:0}
+.page-header{background:white;border-bottom:1px solid var(--gray-200);padding:28px 32px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-title{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-0.5px;line-height:1.2}
+.page-title span{color:var(--blue-mid)}
+.page-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.meta-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--gray-500);background:var(--gray-100);padding:3px 10px;border-radius:20px}
+.pill{font-size:12px;font-weight:600;padding:3px 11px;border-radius:20px}
+.pill-blue{background:var(--blue);color:white}
+.pill-green{background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0}
+.pill-gray{background:var(--gray-200);color:var(--gray-500)}
+.btn-export{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:white;font-size:13px;font-weight:600;padding:10px 20px;border-radius:9px;border:none;cursor:pointer;transition:all 0.15s;white-space:nowrap;box-shadow:var(--shadow);flex-shrink:0;align-self:flex-start}
+.btn-export:hover{background:var(--blue);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-export svg{width:15px;height:15px;flex-shrink:0}
+.section-divider{display:flex;align-items:center;gap:12px;padding:4px 32px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px}
+.section-divider.with-dms{color:var(--green)}
+.section-divider.without-dms{color:var(--gray-400)}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px}
+.section-divider.with-dms::before,.section-divider.with-dms::after{background:#a7f3d0}
+.section-divider.without-dms::before,.section-divider.without-dms::after{background:var(--gray-200)}
+.main{padding:28px 32px}
+.company-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden}
+.no-dm-card{opacity:0.75;border-style:dashed}
+.co-header{padding:20px 24px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.co-header-left{flex:1;min-width:0}
+.co-num{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px}
+.co-name{font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-0.3px}
+.co-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.badge{font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.badge-type{background:var(--blue-light);color:var(--blue)}
+.badge-stage{background:var(--green-bg);color:var(--green)}
+.badge-funding{background:var(--amber-bg);color:var(--amber)}
+.co-meta-row{display:flex;align-items:center;gap:12px;margin-top:7px;flex-wrap:wrap}
+.co-loc,.co-emp{font-size:11.5px;color:var(--gray-400)}
+.dm-count-badge{flex-shrink:0;font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0;white-space:nowrap;align-self:flex-start}
+.dm-count-zero{background:var(--gray-100);color:var(--gray-400);border-color:var(--gray-200)}
+.co-body{padding:20px 24px}
+.context-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.ctx-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 13px}
+.ctx-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--gray-400);margin-bottom:4px}
+.ctx-val{font-size:12px;color:var(--gray-700);line-height:1.45}
+.sec-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--blue-light)}
+.fit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.fit-card{background:var(--blue-pale);border:1px solid var(--blue-light);border-radius:var(--radius-sm);padding:12px 13px}
+.fit-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.fit-icon{font-size:15px;line-height:1}
+.fit-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--blue)}
+.fit-text{font-size:11.5px;color:var(--gray-700);line-height:1.5}
+.dm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.dm-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:14px 14px 12px;display:flex;flex-direction:column}
+.dm-info{flex:1}
+.dm-name{font-size:13px;font-weight:600;color:var(--gray-900);line-height:1.3}
+.dm-title{font-size:11px;color:var(--gray-500);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dm-sig{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:7px;width:fit-content}
+.sig-c_suite{background:#fef3c7;color:#92400e}
+.sig-vp{background:var(--blue-light);color:#1e40af}
+.sig-head{background:var(--green-bg);color:#065f46}
+.sig-director{background:var(--purple-bg);color:var(--purple)}
+.sig-manager,.sig-senior,.sig-entry{background:var(--gray-200);color:var(--gray-500)}
+.dm-contacts{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--gray-200)}
+.btn-c{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:5px 10px;border-radius:6px;text-decoration:none;border:none;cursor:pointer;transition:all 0.12s;line-height:1;width:100%;white-space:nowrap;overflow:hidden}
+.btn-email{background:white;color:var(--gray-700);border:1px solid var(--gray-200);justify-content:flex-start}
+.btn-email:hover{background:var(--gray-100);border-color:var(--gray-400)}
+.btn-email .btn-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.btn-li{background:#0a66c2;color:white;justify-content:center}
+.btn-li:hover{background:#085099}
+.btn-c svg{width:11px;height:11px;flex-shrink:0}
+.no-dm-msg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--gray-400);font-style:italic;padding:10px 14px;background:var(--gray-50);border:1px dashed var(--gray-200);border-radius:var(--radius-sm)}
+.no-dm-msg svg{flex-shrink:0}
+.footer-banner{margin-top:8px}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,0.65);z-index:1000;align-items:center;justify-content:center}
+.export-overlay.active{display:flex}
+.export-box{background:white;border-radius:16px;padding:36px 40px;text-align:center;max-width:360px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,0.3)}
+.export-spinner{width:44px;height:44px;border:3px solid var(--blue-light);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.export-box h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.export-box p{font-size:13px;color:var(--gray-500);line-height:1.6}
+@media(max-width:1100px){.dm-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+  .banner{padding:14px 16px;gap:12px}
+  .banner-logo{width:32px;height:32px}
+  .banner-title{font-size:13px}
+  .btn-biolens{font-size:12px;padding:8px 14px}
+  .page-header{padding:20px 16px 16px}
+  .page-title{font-size:18px}
+  .btn-export{font-size:12px;padding:9px 14px}
+  .main{padding:16px}
+  .section-divider{padding:4px 16px 12px}
+  .co-header{padding:16px 16px 12px}
+  .co-name{font-size:16px}
+  .co-body{padding:14px 16px}
+  .context-row{grid-template-columns:1fr}
+  .fit-grid{grid-template-columns:repeat(2,1fr)}
+  .dm-grid{grid-template-columns:repeat(2,1fr)}
+  .export-label{display:none}
+}
+@media(max-width:500px){
+  .badge{font-size:10px;padding:2px 7px}
+  .fit-grid{grid-template-columns:1fr}
+  .dm-grid{grid-template-columns:1fr}
+  .btn-c{font-size:10px}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:white!important;font-size:11px}
+  .no-print{display:none!important}
+  .banner{background:linear-gradient(135deg,#071120 0%,#0a1628 40%,#0d3d6b 100%)!important;padding:12px 20px}
+  .page-header{padding:16px 20px 12px;border-bottom:2px solid #0f4c81}
+  .page-title{font-size:18px}
+  .btn-export{display:none!important}
+  .section-divider{padding:4px 20px 10px}
+  .main{padding:12px 20px}
+  .company-card{box-shadow:none!important;border:1px solid #e2e8f0!important;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+  .no-dm-card{border:1px dashed #e2e8f0!important}
+  .co-header{padding:12px 16px 10px}
+  .co-name{font-size:14px}
+  .co-body{padding:12px 16px}
+  .fit-grid{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+  .fit-card{padding:8px 10px;background:#f0f7ff!important}
+  .fit-text{font-size:9.5px}
+  .dm-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .dm-card{padding:8px 10px}
+  .dm-name{font-size:10px}
+  .dm-title{font-size:9px}
+  .dm-contacts{margin-top:6px;padding-top:6px;gap:3px}
+  .btn-c{font-size:8.5px;padding:3px 6px}
+  .btn-li{background:#0a66c2!important;color:white!important}
+  .badge-type{background:#dbeafe!important;color:#0f4c81!important}
+  .badge-stage{background:#ecfdf5!important;color:#059669!important}
+  .badge-funding{background:#fffbeb!important;color:#b45309!important}
+  .dm-count-badge{background:#ecfdf5!important;color:#059669!important;border-color:#a7f3d0!important}
+  .dm-count-zero{background:#f1f5f9!important;color:#94a3b8!important;border-color:#e2e8f0!important}
+  .sig-c_suite{background:#fef3c7!important;color:#92400e!important}
+  .sig-vp{background:#dbeafe!important;color:#1e40af!important}
+  .sig-head{background:#ecfdf5!important;color:#065f46!important}
+  .sig-director{background:#f5f3ff!important;color:#7c3aed!important}
+  .context-row{grid-template-columns:1fr 1fr}
+  .sec-label::after{background:#dbeafe!important}
+  .footer-banner{margin-top:4px}
+}
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="banner-left">
+    <img src="https://media.licdn.com/dms/image/v2/D560BAQHcDAOciJSZjg/company-logo_200_200/B56Zehkn_4HEAU-/0/1750762422765/lunartree_logo?e=2147483647&v=beta&t=8UHE0zSXTusZocADSpQOkHOShuFqSBXSyvYf-4v2KYo" alt="Lunartree" class="banner-logo" onerror="this.style.display='none'">
+    <div class="banner-text-block">
+      <div class="banner-title">For more details and companies, check out <strong>Biolens</strong></div>
+      <div class="banner-sub">Intravacc's full prospect database · Powered by Lunartree AI</div>
+    </div>
+  </div>
+  <a href="https://app.lunartree.bio" target="_blank" class="btn-biolens">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    Go to Biolens
+  </a>
+</div>
+<div class="page-header">
+  <div class="header-left">
+    <div class="page-title">BIO Prep for Intravacc&nbsp;<span>·</span>&nbsp;Lunartree</div>
+    <div class="page-meta">
+      <span class="meta-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        BIO International Convention 2026
+      </span>
+      <span class="meta-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        San Diego, CA
+      </span>
+      <span class="pill pill-blue">18 companies</span>
+      <span class="pill pill-green">✓ 12 with contacts</span>
+      <span class="pill pill-gray">6 no contacts</span>
+    </div>
+  </div>
+  <button class="btn-export no-print" onclick="exportPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span class="export-label">Export PDF</span>
+  </button>
+</div>
+<div class="main">
+  <div class="section-divider with-dms">✓ 12 companies with decision maker contacts · 56 total contacts</div>
+  <div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 01</div>
+      <div class="co-name">Immunome</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Public</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Washington, United States</span><span class="co-emp">👥 Approximately 100</span></div>
+    </div>
+    <div class="dm-count-badge">8 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Antibody-Drug Conjugate (ADC), Small Molecule, Recombinant Protein / Peptide, Vaccines, Other</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Immunome has disclosed pipeline assets including an antibody-based treatment for COVID-19, which qualifies as a therapeutic vaccine program under the targeting parameters.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">Immunome partnered with Abzena for GMP manufacturing of its COVID-19 antibody cocktail, indicating reliance on external partners for GMP-grade manufacturing.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">As a publicly traded company, Immunome has access to capital markets and has previously raised significant funds, supporting its ability to finance CDMO contracts and clinical development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Immunome does not offer CDMO services or proprietary vaccine platforms competing with Intravacc; it is focused on developing targeted antibody therapies and not on providing external manufacturing…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Bob Lechleider</div>
+          <div class="dm-title">Chief Medical Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:blechleider@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">blechleider@immunome.com</span></a>
+          <a href="https://linkedin.com/in/bob-lechleider-241577b" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">David Caron</div>
+          <div class="dm-title">SVP Cmc, Al102</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:dcaron@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">dcaron@immunome.com</span></a>
+          <a href="https://linkedin.com/in/david-caron-ba12098" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Chris Croson</div>
+          <div class="dm-title">SVP, Product Supply</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:ccroson@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">ccroson@immunome.com</span></a>
+          <a href="https://linkedin.com/in/chris-croson" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Deva Adapaka</div>
+          <div class="dm-title">Associate Director, Quality Operations, GMP (Biologics)</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:deva.adapaka@zymeworks.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">deva.adapaka@zymeworks.com</span></a>
+          <a href="https://linkedin.com/in/deva-adapaka-ms-cheme-cqa-5a75568" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Doug Macdonald</div>
+          <div class="dm-title">Director, Purification Process Development</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:dmacdonald@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">dmacdonald@immunome.com</span></a>
+          <a href="https://linkedin.com/in/doug-macdonald-a285b313" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Hadi Cassier</div>
+          <div class="dm-title">Associate Director AD & QC (CMC)</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:hcassier@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">hcassier@immunome.com</span></a>
+          <a href="https://linkedin.com/in/hadicassier" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Omid Soltani</div>
+          <div class="dm-title">Senior Director Chemical Development</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:osoltani@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">osoltani@immunome.com</span></a>
+          <a href="https://linkedin.com/in/omid-s-54682735" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Nomalie Jaya</div>
+          <div class="dm-title">Executive Director, Analytical Development & Quality Control</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:njaya@immunome.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">njaya@immunome.com</span></a>
+          <a href="https://linkedin.com/in/nomalie-jaya-76111b5" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 02</div>
+      <div class="co-name">OBI Pharma</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Public</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Taipei, Taiwan</span><span class="co-emp">👥 140</span></div>
+    </div>
+    <div class="dm-count-badge">8 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Antibody-Drug Conjugate (ADC), Small Molecule, Vaccines, Bispecific Antibody</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">OBI Pharma is actively developing therapeutic vaccines, including OBI-833 (Phase II) for cancer, and other immunotherapies in clinical and preclinical stages. Their pipeline is publicly disclosed and…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence of large-scale GMP manufacturing capabilities within OBI Pharma; their focus is on research, clinical development, and partnering for manufacturing. This suggests reliance on…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">OBI Pharma is a publicly traded company with significant fundraising history, including IPO and follow-on rounds totaling over $300M. They maintain positive cash reserves, indicating adequate funding…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">OBI Pharma develops proprietary therapeutic vaccines and oncology agents but does not offer CDMO services or compete in external vaccine manufacturing. Their business model is focused on drug…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Mingtain Lai</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="https://linkedin.com/in/mingtain-lai-04633b18" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Ya-Chi Chen</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:yachichen@obipharma.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">yachichen@obipharma.com</span></a>
+          <a href="https://linkedin.com/in/ya-chi-chen-a459b36" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Wade L</div>
+          <div class="dm-title">Head of Global Manufacturing and Supply Chain</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="https://linkedin.com/in/wade-l-0aa912112" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Elena Chen</div>
+          <div class="dm-title">Head of Development Team and Medical Department</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:elenachen@obipharma.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">elenachen@obipharma.com</span></a>
+          <a href="https://linkedin.com/in/elena-chen-9451b8101" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Christa Maurer</div>
+          <div class="dm-title">Sr. Director, Clinical Development Lead OBI-904; Head of QA</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:christamaurer@obipharma.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">christamaurer@obipharma.com</span></a>
+          <a href="https://linkedin.com/in/christa-maurer-4058976" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Qian Yang</div>
+          <div class="dm-title">Director, Regulatory Affairs CMC Biologics</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:qianemilyyang@obipharma.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">qianemilyyang@obipharma.com</span></a>
+          <a href="https://linkedin.com/in/qian-yang-phd-rac-b4a1a742" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Wei-Han Lee</div>
+          <div class="dm-title">Senior Director CMC</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:whlee@obipharma.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">whlee@obipharma.com</span></a>
+          <a href="https://linkedin.com/in/wei-han-lee-69964296" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Emily Lin</div>
+          <div class="dm-title">Associate Director of Regulatory Affairs</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="https://linkedin.com/in/emily-lin-41ab82119" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 03</div>
+      <div class="co-name">ILIAD Biotechnologies</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Late Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Florida, United States</span><span class="co-emp">👥 Less than 25</span></div>
+    </div>
+    <div class="dm-count-badge">8 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">ILiAD Biotechnologies is actively advancing BPZE1, a live attenuated intranasal pertussis vaccine, with multiple clinical trials ongoing. Their pipeline is focused on infectious disease vaccines and…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence that ILiAD Biotechnologies operates internal GMP manufacturing facilities. As an early-stage biotech with fewer than 25 employees, it is highly likely they rely on external CDMO…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The company closed a $115M Series B round in February 2026, providing substantial capital for clinical development and CDMO contracts. This funding level is well above the threshold for CDMO…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">ILiAD Biotechnologies does not offer CDMO services or proprietary vaccine platforms that compete directly with Intravacc. The company focuses on developing its own vaccine candidates and does not…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Ken Solovay</div>
+          <div class="dm-title">Chief Operating Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:ksolovay@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">ksolovay@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/ken-solovay-459939" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Antony Blanc</div>
+          <div class="dm-title">Chief Business Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:ablanc@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">ablanc@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/antonyblanc" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Luis Rios-Nogales</div>
+          <div class="dm-title">Executive Vice President and Chief Development Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="https://linkedin.com/in/luis-r-8a68841" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Stephanie Noviello</div>
+          <div class="dm-title">Chief Medical Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:snoviello@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">snoviello@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/stephanie-noviello-b481018" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Dave Hinkel</div>
+          <div class="dm-title">Senior Vice-President, CMC and Supply Chain Operations</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:dhinkel@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">dhinkel@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/dave-hinkel-bab8684" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Ana Sekine</div>
+          <div class="dm-title">Executive Director, Global Clinical Operations</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:aksekine@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">aksekine@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/ana-keiko-sekine-46a6918" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Karen Salovich</div>
+          <div class="dm-title">Senior Director, Regulatory Operations</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:ksalovich@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">ksalovich@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/karen-salovich-5173a950" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Theressa Creighton</div>
+          <div class="dm-title">Associate Director Global Clinical Operations</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:tcreighton@iliadbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">tcreighton@iliadbiotech.com</span></a>
+          <a href="https://linkedin.com/in/theressa-creighton" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 04</div>
+      <div class="co-name">ProMIS Neurosciences</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Public</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Ontario, Canada</span><span class="co-emp">👥 8</span></div>
+    </div>
+    <div class="dm-count-badge">7 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Neurology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Monoclonal Antibody (mAb), Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">ProMIS Neurosciences has disclosed active vaccine programs targeting neurodegenerative and misfolded protein diseases, including multivalent vaccine projects, confirming ongoing development activity.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence of internal GMP manufacturing capabilities; the company positions itself as a discovery and early-stage development biotech, likely relying on external partners for GMP-grade…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The $175 million private placement announced in 2026 provides substantial capital, more than adequate for CDMO contracts and clinical development activities.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">ProMIS Neurosciences does not offer CDMO services or proprietary vaccine platforms competing directly with Intravacc. Its focus is on biologic discovery and development for neurodegenerative…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Elliot Goldstein</div>
+          <div class="dm-title">President & CEO</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:egoldstein@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">egoldstein@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/elliot-goldstein-md-19028518" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Neil Warma</div>
+          <div class="dm-title">Chief Executive Officer, Member of the Board of Directors</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:neil.warma@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">neil.warma@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/neil-warma-05085b16" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Johanne Kaplan</div>
+          <div class="dm-title">Chief Development Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:johanne.kaplan@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">johanne.kaplan@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/johanne-kaplan-8aa49945" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Randall Pinchuk</div>
+          <div class="dm-title">Vice President, Business Development</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:randall.pinchuk@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">randall.pinchuk@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/randall-pinchuk" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Carie Pierce</div>
+          <div class="dm-title">VP, Investor Relations & External Affairs</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:carie.pierce@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">carie.pierce@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/carie-pierce-7b49407" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Max Milbury</div>
+          <div class="dm-title">Director, Finance</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:max.milbury@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">max.milbury@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/max-milbury-16388985" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Misty Lamendola</div>
+          <div class="dm-title">Director, Clinical Operations</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:misty.lamendola@promisneurosciences.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">misty.lamendola@promisneurosciences.com</span></a>
+          <a href="https://linkedin.com/in/misty-lamendola-9018aa8" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 05</div>
+      <div class="co-name">GeoVax</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Public</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Georgia, United States</span><span class="co-emp">👥 Approx. 30</span></div>
+    </div>
+    <div class="dm-count-badge">7 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Gene Therapy</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">GeoVax is actively developing infectious disease and cancer vaccines, including GEO-MVA (mpox/smallpox) and Gedeptin (immuno-oncology). Multiple clinical programs are disclosed in SEC filings and…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">GeoVax is a clinical-stage biotech with a focus on R&D and clinical development; there is no public evidence of internal GMP manufacturing facilities. SEC filings and company disclosures indicate…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">GeoVax is publicly traded and has reported recent fundraising rounds and ongoing access to capital markets. Financial disclosures confirm adequate funding for clinical development and CDMO contracts.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">GeoVax does not offer CDMO services nor does it market proprietary vaccine platforms for external licensing. Its business model is focused on developing its own vaccine assets, not providing contract…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Mark Newman</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:mnewman@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">mnewman@geovax.com</span></a>
+          <a href="https://linkedin.com/in/mark-newman-337369b" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">John Niles</div>
+          <div class="dm-title">Head of Commercial Development & Operations</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jniles@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jniles@geovax.com</span></a>
+          <a href="https://linkedin.com/in/john-niles-374755184" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Senthil Ranganathan</div>
+          <div class="dm-title">VP, Technical Development and CMC Operations</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:sranganathan@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">sranganathan@geovax.com</span></a>
+          <a href="https://linkedin.com/in/senthil-ranganathan-phd-a8ab0923" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">John Sharkey</div>
+          <div class="dm-title">VP, Bus. Dev. (June 2022-present) / Head Bus. Dev. (Consultant Jan 2021 - June 2022)</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jsharkey@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jsharkey@geovax.com</span></a>
+          <a href="https://linkedin.com/in/jwsharkey" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Susan Hensley</div>
+          <div class="dm-title">Vice President Regulatory Affairs</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:shensley@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">shensley@geovax.com</span></a>
+          <a href="https://linkedin.com/in/susan-hensley-ms-rac-15b26b1" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Arban Domi</div>
+          <div class="dm-title">Director, Vaccine Development</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:adomi@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">adomi@geovax.com</span></a>
+          <a href="https://linkedin.com/in/arban-domi-15a814111" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Kathleen Walker</div>
+          <div class="dm-title">Senior Director, Vaccine Development</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:kwalker@geovax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">kwalker@geovax.com</span></a>
+          <a href="https://linkedin.com/in/kathleen-a-walker" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 06</div>
+      <div class="co-name">AIVITA Biomedical</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 California, United States</span><span class="co-emp">👥 23</span></div>
+    </div>
+    <div class="dm-count-badge">5 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology, Infectious Diseases</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Cell Therapy, Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">AIVITA Biomedical has disclosed active clinical programs, including Phase 1 and 2 trials for a COVID-19 vaccine and ongoing cancer vaccine development, confirming an active vaccine pipeline.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence on the official website or in public filings of internal GMP manufacturing capacity. The company describes efficient manufacturing systems but does not indicate GMP-grade…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The company raised $12.5 million in Series B-2 financing, which is typically adequate for engaging CDMO services for clinical-stage programs.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">AIVITA Biomedical develops proprietary vaccines and immunotherapies but does not offer CDMO or contract manufacturing services, so it is not a direct competitor to Intravacc.</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Gabriel Nistor</div>
+          <div class="dm-title">Chief Science Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:gabriel@aivitabiomedical.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">gabriel@aivitabiomedical.com</span></a>
+          <a href="https://linkedin.com/in/gabriel-nistor-5b637723" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">James Langford</div>
+          <div class="dm-title">Vice President Clinical Operations</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jim@aivitabiomedical.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jim@aivitabiomedical.com</span></a>
+          <a href="https://linkedin.com/in/james-langford-0a5656" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Jessie Ku</div>
+          <div class="dm-title">Director of Clinical Operations</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:j.ku@aivitabiomedical.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">j.ku@aivitabiomedical.com</span></a>
+          <a href="https://linkedin.com/in/jessie-ku-aa91073" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Liz Batterton</div>
+          <div class="dm-title">Director of Supply Chain and Program Management</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:liz@aivitabiomedical.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">liz@aivitabiomedical.com</span></a>
+          <a href="https://linkedin.com/in/lizbatterton" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Rockelle Robles</div>
+          <div class="dm-title">Director of Quality Assurance and Quality Control</div>
+          <span class="dm-sig sig-director">Director</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:rockelle@aivitabiomedical.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">rockelle@aivitabiomedical.com</span></a>
+          <a href="https://linkedin.com/in/rockelle-robles-a29268112" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 07</div>
+      <div class="co-name">Clarametyx Biosciences</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Ohio, United States</span><span class="co-emp">👥 20</span></div>
+    </div>
+    <div class="dm-count-badge">3 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Respiratory</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Monoclonal Antibody (mAb), Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Clarametyx is actively developing vaccines targeting bacterial infections, including CMTX-101 (Phase 2a) and CMTX-301 (preclinical), as confirmed by multiple official sources.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence Clarametyx operates internal GMP manufacturing facilities. As a clinical-stage biotech, they are likely to rely on external partners for GMP-grade vaccine development and…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">Clarametyx raised $33 million in Series A funding in 2024 and received a $3.15 million NIH grant, providing adequate capital for CDMO contracts and clinical development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Clarametyx does not offer CDMO services or proprietary vaccine platforms that compete directly with Intravacc. Their focus is on developing immune-enabling therapies and vaccines for bacterial…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Charles McOsker</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:cmcosker@clarametyx.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">cmcosker@clarametyx.com</span></a>
+          <a href="https://linkedin.com/in/charles-mcosker-4b527117" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Veronica Hall</div>
+          <div class="dm-title">Chief Development Officer / Head of Research & Development</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:vhall@clarametyx.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">vhall@clarametyx.com</span></a>
+          <a href="https://linkedin.com/in/veronica-hall-leading-strategic-results" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">James Rogers</div>
+          <div class="dm-title">Vice President, Research and Development</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jrogers@clarametyx.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jrogers@clarametyx.com</span></a>
+          <a href="https://linkedin.com/in/james-rogers-biomedical" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 08</div>
+      <div class="co-name">Replicate Bioscience</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 California, United States</span><span class="co-emp">👥 51-100</span></div>
+    </div>
+    <div class="dm-count-badge">3 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Oncology, Immunology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">RNA Therapeutics, Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Replicate Bioscience is actively developing srRNA vaccines for infectious diseases including HIV, malaria, and rabies, as well as therapeutic vaccines for oncology and autoimmune indications.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">Replicate Bioscience outsourced GMP manufacturing and process development for its srRNA vaccine to Curia, indicating a lack of internal GMP manufacturing infrastructure.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">Replicate Bioscience raised $40M Series A, received Gates Foundation grants, and established a partnership with Novo Nordisk, providing substantial capital for CDMO contracts and clinical development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Replicate Bioscience is not a CDMO and does not offer CDMO services; it develops proprietary srRNA vaccine platforms and outsources GMP manufacturing to external partners such as Curia.</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Andy Geall</div>
+          <div class="dm-title">Co-founder and Chief Development Officer</div>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:ageall@replicatebioscience.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">ageall@replicatebioscience.com</span></a>
+          <a href="https://linkedin.com/in/andy-geall-116a9624" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Parinaz Aliahmad</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:paliahmad@replicatebioscience.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">paliahmad@replicatebioscience.com</span></a>
+          <a href="https://linkedin.com/in/parinaz-paris-aliahmad-b936aa2" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Shigeki Miyake-Stoner</div>
+          <div class="dm-title">Scientific Senior Director | Head of Technology</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:smiyake-stoner@replicatebioscience.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">smiyake-stoner@replicatebioscience.com</span></a>
+          <a href="https://linkedin.com/in/shigeki-miyake-stoner-1760091a" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 09</div>
+      <div class="co-name">FluGen</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Wisconsin, United States</span><span class="co-emp">👥 11-50</span></div>
+    </div>
+    <div class="dm-count-badge">3 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Respiratory</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">FluGen is actively developing multiple influenza and respiratory disease vaccine candidates, including its M2SR platform, with ongoing clinical trials and disclosed pipeline assets.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence that FluGen possesses internal GMP manufacturing; clinical trial protocols and company materials indicate reliance on external partners for manufacturing and process development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">FluGen has raised over $34 million in capital, including Series B and government grants, and recent rounds specifically earmarked for clinical trial advancement, meeting the threshold for CDMO…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">FluGen is a vaccine developer and does not offer CDMO services or proprietary platforms that directly compete with Intravacc. Its focus is on developing and advancing its own influenza vaccine…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Andy Skibo</div>
+          <div class="dm-title">Chief Manufacturing Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="https://linkedin.com/in/andy-skibo-09969215" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Pamuk Bilsel</div>
+          <div class="dm-title">VP,R&D</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:pbilsel@flugen.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">pbilsel@flugen.com</span></a>
+          <a href="https://linkedin.com/in/pamuk-bilsel-b46b7016" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Renee Herber</div>
+          <div class="dm-title">VP R&D Operations</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:rherber@flugen.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">rherber@flugen.com</span></a>
+          <a href="https://linkedin.com/in/renee-herber-03b12619" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 10</div>
+      <div class="co-name">POP Biotechnologies</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 New York, United States</span><span class="co-emp">👥 No public evidence found</span></div>
+    </div>
+    <div class="dm-count-badge">2 contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Oncology, Neurology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Recombinant Protein / Peptide</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">The company has multiple vaccine candidates in its pipeline, including the EuCorVac-19 COVID-19 vaccine, which has entered Phase 3 trials. This confirms active vaccine development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence that POP Biotechnologies operates GMP manufacturing facilities. Their partnership announcements and funding events indicate reliance on external partners for clinical trial…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">POP Biotechnologies has received significant funding from CEPI ($9.7M) and NIH ($2.46M), specifically earmarked for vaccine development and clinical trials. This level of funding is sufficient to…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">POP Biotechnologies does not offer CDMO services or proprietary platforms directly competing with Intravacc. Their focus is on developing vaccine candidates and nanomedicine solutions, not client…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Jonathan Esq</div>
+          <div class="dm-title">President, Cofounder</div>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jrsmyth@popbiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jrsmyth@popbiotech.com</span></a>
+          <a href="https://linkedin.com/in/jrsmyth" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Jessica Huang</div>
+          <div class="dm-title">Head of Vaccine Development</div>
+          <span class="dm-sig sig-head">Head</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:jhuang@pop.bio" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">jhuang@pop.bio</span></a>
+          <a href="https://linkedin.com/in/jessica-wei-chiao-huang-1b6833112" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 11</div>
+      <div class="co-name">Adze Biotechnology</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Florida, United States</span><span class="co-emp">👥 <10</span></div>
+    </div>
+    <div class="dm-count-badge">1 contact</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Other</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Adze is actively developing a pipeline of oncolytic immunotherapies targeting solid tumors, with candidates entering clinical trials in glioblastoma, melanoma, and prostate cancer in 2023.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence that Adze has internal GMP manufacturing capabilities. As a preclinical-stage biotech with fewer than 10 employees, it is likely reliant on external partners for GMP-grade…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">Adze raised $6.2 million in Series A financing in March 2023, providing adequate funding for preclinical and early clinical development, including potential CDMO contracts.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Adze Biotechnology does not offer CDMO services nor proprietary vaccine platforms that directly compete with Intravacc; it is focused on developing its own oncolytic immunotherapy products for solid…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Paola Grandi</div>
+          <div class="dm-title">Chief Scientific Officer</div>
+          <span class="dm-sig sig-c_suite">C-Suite</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:paola@adzebiotech.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">paola@adzebiotech.com</span></a>
+          <a href="https://linkedin.com/in/paola-grandi-021218139" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 12</div>
+      <div class="co-name">MimiVax</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 New York, United States</span><span class="co-emp">👥 11-50</span></div>
+    </div>
+    <div class="dm-count-badge">1 contact</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Recombinant Protein / Peptide</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">MimiVax is conducting active Phase II clinical trials for SurVaxM in neuroendocrine tumors and glioblastoma, confirming an ongoing vaccine development pipeline.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">MimiVax partnered with UI Pharmaceuticals for GMP production of SurVaxM, indicating reliance on external partners for manufacturing and lack of internal GMP capacity.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The company announced new investments in 2024 from venture philanthropy and private investors to support clinical development, suggesting adequate funding for CDMO engagements.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">MimiVax is exclusively focused on developing proprietary immunotherapies for cancer and does not offer CDMO services or platforms that compete with Intravacc.</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="dm-grid">
+      <div class="dm-card">
+        <div class="dm-info">
+          <div class="dm-name">Danielle Casucci</div>
+          <div class="dm-title">Vice President of Clinical Operations</div>
+          <span class="dm-sig sig-vp">VP</span>
+        </div>
+        <div class="dm-contacts">
+          <a href="mailto:dcasucci@mimivax.com" class="btn-c btn-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="btn-text">dcasucci@mimivax.com</span></a>
+          <a href="https://linkedin.com/in/daniellecasucci" target="_blank" class="btn-c btn-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 13</div>
+      <div class="co-name">OS Therapies</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Public</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 New York, United States</span><span class="co-emp">👥 11-50</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology, Rare Diseases</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Antibody-Drug Conjugate (ADC)</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">OS Therapies has a disclosed pipeline of gene-edited, listeria-based immunotherapies and vaccines targeting osteosarcoma and other cancers, with assets in clinical development.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence on their website or in public filings that OS Therapies owns or operates internal GMP manufacturing. Their focus is on R&D and clinical development, implying reliance on external…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">As a public company (NYSE: OSTX) with ongoing financial reporting and clinical programs, OS Therapies has access to public capital markets and is sufficiently funded for CDMO engagement.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">OS Therapies focuses on proprietary immunotherapies, specifically gene-edited, listeria-based vaccines for cancer, and does not market CDMO services or compete in vaccine manufacturing for third…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 14</div>
+      <div class="co-name">HDT Bio</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Washington, United States</span><span class="co-emp">👥 51-200</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Oncology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">RNA Therapeutics, Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">HDT Bio is actively developing RNA vaccines for infectious diseases and cancer, with multiple clinical and preclinical programs disclosed on their website and in press releases.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">HDT Bio frequently partners with external organizations for clinical manufacturing and global distribution, suggesting reliance on outside GMP capacity. No evidence of large-scale internal GMP…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The company has secured significant funding from U.S. government sources (e.g., NIAID, MCDC), which supports ongoing vaccine R&D and would enable engagement with CDMOs for clinical manufacturing.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">HDT Bio is a vaccine developer and does not offer CDMO or contract manufacturing services. There is no evidence of proprietary CDMO offerings that would directly compete with Intravacc.</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 15</div>
+      <div class="co-name">Inceptive</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 California, United States</span><span class="co-emp">👥 51-200</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">RNA Therapeutics, Vaccines, Recombinant Protein / Peptide</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Inceptive is actively collaborating with pharmaceutical companies (e.g., Alnylam) to design sequence-based medicines, including vaccines and RNA therapeutics, indicating ongoing development programs.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence of internal GMP manufacturing capacity; the company specializes in software and molecule design, and partners with external organizations for downstream development and…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The $100M Series B round in 2024 provides ample funding for CDMO engagement, enabling the company to pursue clinical development and external manufacturing partnerships.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Inceptive does not offer CDMO services or proprietary vaccine platforms that directly compete with Intravacc; it focuses on AI-driven biological software for drug and vaccine design, not…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 16</div>
+      <div class="co-name">Inimmune</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Montana, United States</span><span class="co-emp">👥 21-50</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology, Immunology, Infectious Diseases</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Small Molecule, Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Inimmune has an active pipeline of immunotherapeutics, vaccine adjuvants, and vaccines, including clinical-stage intranasal influenza vaccine programs. These activities are disclosed on their website…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence that Inimmune operates internal GMP manufacturing facilities; their communications focus on R&D, preclinical, and clinical-stage innovation. This suggests reliance on external…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">Inimmune raised $22 million in Series A funding in 2022, which is generally sufficient for progressing clinical-stage vaccine development and engaging CDMO partners. No evidence of financial distress…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Inimmune is a biotechnology developer focused on immunotherapeutics and vaccine adjuvants, not a CDMO or service provider. There is no evidence they offer CDMO services or proprietary vaccine…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 17</div>
+      <div class="co-name">TherapyX</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Early Stage Venture</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 New York, United States</span><span class="co-emp">👥 26</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Oncology, Infectious Diseases, Immunology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">Vaccines, Recombinant Protein / Peptide, Other</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">TherapyX, Inc. is actively developing vaccine candidates, including NGoXIM, a prophylactic gonorrhea vaccine, and other immune-modulatory biologics for infectious disease and cancer. The pipeline…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence TherapyX, Inc. operates its own GMP manufacturing facility. Its pipeline and technology pages do not mention internal GMP manufacturing, suggesting reliance on external partners…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">TherapyX, Inc. has received SBIR grants, including a 2023 award, and is privately funded. Government grant support and ongoing pipeline activity indicate sufficient resources to engage CDMO services…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">TherapyX, Inc. does not offer CDMO services or proprietary vaccine platforms that compete with Intravacc. Its focus is on developing immune-modulatory biologics and vaccine candidates, not on…</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+<div class="company-card no-dm-card">
+  <div class="co-header">
+    <div class="co-header-left">
+      <div class="co-num">Company 18</div>
+      <div class="co-name">Zipcode Bio</div>
+      <div class="co-badges">
+        <span class="badge badge-type">Biotech</span>
+        <span class="badge badge-funding">Seed Stage</span>
+      </div>
+      <div class="co-meta-row"><span class="co-loc">📍 Massachusetts, United States</span><span class="co-emp">👥 1-10</span></div>
+    </div>
+    <div class="dm-count-badge dm-count-zero">No contacts</div>
+  </div>
+  <div class="co-body">
+    <div class="context-row">
+      <div class="ctx-box"><div class="ctx-label">Therapeutic Areas</div><div class="ctx-val">Infectious Diseases, Immunology</div></div>
+      <div class="ctx-box"><div class="ctx-label">Modalities</div><div class="ctx-val">RNA Therapeutics, Vaccines</div></div>
+    </div>
+    <div class="sec-label">Why They Matched</div>
+    <div class="fit-grid">
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💉</span><span class="fit-lbl">Active Vaccine Program</span></div><div class="fit-text">Zipcode Bio is actively developing mRNA-based vaccines, including a broad-protecting flu vaccine and other nucleic acid-based therapeutics, as evidenced by recent grants and R&D announcements.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">🏭</span><span class="fit-lbl">Needs GMP Manufacturing</span></div><div class="fit-text">There is no evidence Zipcode Bio has internal GMP manufacturing; their collaborations (e.g., with Micron Biomedical) and focus on preclinical R&D suggest reliance on external partners for…</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">💰</span><span class="fit-lbl">Funded for CDMO</span></div><div class="fit-text">The company has secured at least $2 million in non-dilutive BARDA funding for vaccine development, indicating sufficient resources for CDMO engagement at the preclinical/early clinical stage.</div></div>
+      <div class="fit-card"><div class="fit-head"><span class="fit-icon">✅</span><span class="fit-lbl">Not a Competitor</span></div><div class="fit-text">Zipcode Bio is a biotechnology R&D company focused on nucleic acid therapeutics and does not offer CDMO services or proprietary vaccine platforms that compete directly with Intravacc.</div></div>
+    </div>
+    <div class="sec-label">Key Decision Makers</div>
+    <div class="no-dm-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No decision maker contacts found — visit Biolens to research this account.</div>
+  </div>
+</div>
+
+
+  <div class="section-divider without-dms">◌ 6 companies — no contacts found yet</div>
+</div>
+<div class="footer-banner"><div class="banner">
+  <div class="banner-left">
+    <img src="https://media.licdn.com/dms/image/v2/D560BAQHcDAOciJSZjg/company-logo_200_200/B56Zehkn_4HEAU-/0/1750762422765/lunartree_logo?e=2147483647&v=beta&t=8UHE0zSXTusZocADSpQOkHOShuFqSBXSyvYf-4v2KYo" alt="Lunartree" class="banner-logo" onerror="this.style.display='none'">
+    <div class="banner-text-block">
+      <div class="banner-title">For more details and companies, check out <strong>Biolens</strong></div>
+      <div class="banner-sub">Explore the full database · filter by fit scores · track outreach</div>
+    </div>
+  </div>
+  <a href="https://app.lunartree.bio" target="_blank" class="btn-biolens">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    Go to Biolens
+  </a>
+</div></div>
+<div class="export-overlay no-print" id="export-overlay">
+  <div class="export-box">
+    <div class="export-spinner"></div>
+    <h3>Preparing PDF…</h3>
+    <p>Your browser's print dialog will open.<br>Choose <strong>Save as PDF</strong> as the destination.</p>
+  </div>
+</div>
+<script>
+function exportPDF() {
+  document.getElementById('export-overlay').classList.add('active');
+  setTimeout(function() {
+    window.print();
+    document.getElementById('export-overlay').classList.remove('active');
+  }, 300);
+}
+window.onafterprint = function() {
+  document.getElementById('export-overlay').classList.remove('active');
+};
+</script>
+</body>
+</html>
